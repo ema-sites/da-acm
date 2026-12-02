@@ -33,36 +33,30 @@ the old order exactly, on category pages and on partner profile grids (95 of 95 
 The Rating option also used the wrong attribute (`ext_average_rating` instead of
 `ext_approximate_rating`).
 
-## 1b. Product pages: rebuild to the old layout? (largest remaining 1:1 gap)
+## 1b. Product pages: rebuilt to the old layout (decided: option A, catalog data only)
 
-The 4,183 product pages (`/products/<url-key>`) still use the Commerce boilerplate's product page.
-The old Marketplace product page is laid out quite differently. At 1440px it has:
-- a header row: logo (96px), title, "by <seller>";
-- a bordered gallery with a thumbnail strip;
-- a right sidebar: **Edition** and **Your store version** selects, Product/Total price, "Add to cart",
-  "Contact Vendor";
-- a left "Contents" side navigation and long sections: Overview, Features, Technical
-  Specifications, Quality Report, Release Notes, Support, Q&A, Reviews;
-- a "Become a Adobe Commerce Partner" band above the footer.
+The product page is rebuilt on the PDP drop-in's containers:
+- **Containers**: ProductHeader (title), ProductGallery (thumbnail strip on wide screens, dots on small
+  screens), ProductDescription (Overview).
+- **Built on top**: the old buy box (Edition and store-version selects, per-edition price from the
+  catalog attributes), Contact Vendor (the seller's email from the profiles sheet), the sticky
+  Contents list, and the Technical Specifications and Release Notes, built from the catalog's
+  release-notes and compatibility attributes.
+- **Template page** (`/products/default`): Quality Report and Support copy, authored there and
+  imported from the old page.
 
-What Catalog Service has (checked on FAQ Hub):
+Still missing, because the catalog doesn't have it (Slack decision: catalog data only):
 
-| Old section | Data in Catalog Service |
-|---|---|
-| Overview, Features | `description` (HTML) |
-| Edition select and per-edition price | `ext_all_editions`, `ext_m2_community_price`, `ext_m2_enterprise_price`, `ext_m2_cloud_price` |
-| Store version select, compatibility | `ext_compatibility_m2_*`, `ext_compatible_versions` |
-| Release Notes, current version, updated date | `ext_all_release_notes` (JSON per version: date, compatibility), `ext_extension_versions` |
-| Categories, seller | `ext_category_mapping`, `ext_developer_name` / `_id` (profile link and email: profiles sheet) |
-| Ratings count | `ext_ratings_qty` |
-| Quality Report, License type, Documentation / User Guide / Policy links, Stability ("Stable Build") | **not found** |
-| Reviews text, Q&A | **not found** (Magento reviews and questions, not in the catalog) |
+| Old page | Where it came from | To get it |
+|---|---|---|
+| Screenshot gallery | Magento media gallery (only the main image is exported) | Store team: export all gallery images to Catalog Service |
+| Documentation (Installation / User Guides) | Per-version PDFs from the extension submission | Store team: add as product attributes |
+| License type and link, Policy link | The seller's submission data | Store team: add as product attributes |
 
-- **Option A (recommended): rebuild the product page layout** with the PDP drop-in's containers
-  (header, gallery, price) and slots, plus the sections the catalog can fill. Show the remaining
-  sections only once a data source exists (store export or the store's REST API through a proxy).
-  This is several days of work and the biggest single fidelity gain.
-- **Option B:** keep the current page and accept the difference.
+**Reviews and Q&A** embed the old site's Bazaarvoice widgets (client magentov2, zone main_site).
+Bazaarvoice refuses the new domains ("not configured for this domain"). **Needs an owner:** ask
+Bazaarvoice to allow `*.aem.page`, `*.aem.live` and the production domain. Until then, Q & A shows the
+"Be the first to ask a question" button and Reviews is empty.
 
 ## 2. Store facet settings (store team)
 

@@ -167,16 +167,19 @@ const collisions = [...byPath.entries()].filter(([, rs]) => rs.length > 1);
 collisions.forEach(([, rs]) => rs.slice(1).forEach((r) => { r.path = `${r.path}-${r.id}`; }));
 
 rows.sort((a, b) => a.path.localeCompare(b.path));
-// Workbook: `data` (full profiles, for the profile page) and `ids` (id -> path, for profile links).
+// Workbook: `data` (full profiles, for the profile page) and `ids` (id -> path and contact
+// email, for profile links and the product pages' seller contact).
 const columns = ['path', 'old-path', 'id', 'name', 'logo', 'website', 'social', 'level',
   'level-image', 'email', 'address', 'about'];
 const sheetOf = (data, cols) => ({
   total: data.length, offset: 0, limit: data.length, data, columns: cols,
 });
-const ids = rows.map((r) => ({ id: r.id, name: r.name, path: r.path }));
+const ids = rows.map((r) => ({
+  id: r.id, name: r.name, path: r.path, email: r.email,
+}));
 const workbook = {
   data: sheetOf(rows, columns),
-  ids: sheetOf(ids, ['id', 'name', 'path']),
+  ids: sheetOf(ids, ['id', 'name', 'path', 'email']),
   ':version': 3,
   ':names': ['data', 'ids'],
   ':type': 'multi-sheet',
