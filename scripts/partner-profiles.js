@@ -68,3 +68,15 @@ export async function getPartnerPath(sellerId) {
   const rows = await fetchProfileRows('ids');
   return rows.find((r) => String(r.id) === String(sellerId))?.path || null;
 }
+
+/**
+ * The profile address and contact email for a seller ID, as far as the profiles sheet knows them.
+ * @param {string|number} sellerId
+ * @returns {Promise<{path: string|null, email: string|null}>}
+ */
+export async function getPartnerContact(sellerId) {
+  if (!sellerId) return { path: null, email: null };
+  const rows = await fetchProfileRows('ids');
+  const row = rows.find((r) => String(r.id) === String(sellerId));
+  return { path: row?.path || null, email: row?.email || null };
+}
